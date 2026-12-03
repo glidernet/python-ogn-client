@@ -1,6 +1,6 @@
 [project]
 name = "ogn-client"
-version = "2.0.0"
+version = "2.1.0"
 description = "A python module for the Open Glider Network"
 authors = [
     {name = "Konstantin Gründger",email = "konstantin.gruendger@web.de"},
