@@ -3,6 +3,7 @@
 ## unreleased
 - parser: Added support for OGNSIT (SITACO) beacons
 - parser: Added the OGNUPH tocall (Uphere app, beacon type "uphere")
+- parser: updated python versions (dropped 3.9, added 3.14 + 3.15)
 
 ## 2.0.0: - 2025-05-23
 - parser: use rust parser as default
@@ -42,6 +43,7 @@
 ## 1.1.0: - 2021-04-05
 - parser: Added no-tracking flag decoding
 - parser: Fixed aircraft_type decoding
+
 ## 1.0.1: - 2020-11-02
 - client: catch errors while connecting (fixes #74 and #91)
 - client: no logging messages by default (fixes #92)
