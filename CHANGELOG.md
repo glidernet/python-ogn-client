@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## Unreleased
+- package: Support Python 3.10 to 3.14
 - parser: Added the OGNUPH tocall (Uphere app, beacon type "uphere")
 
 ## 2.0.1: - 2025-06-13

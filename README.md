@@ -6,6 +6,7 @@
 A python3 module for the [Open Glider Network](http://wiki.glidernet.org/).
 It can be used to connect to the OGN-APRS-Servers and to parse APRS-/OGN-Messages.
 
+Supports Python 3.10 to 3.14.
 
 ## Installation
 
