@@ -19,6 +19,7 @@ dstcall_beacontype_mapping = {
     'OGLT24': 'lt24',
     'OGNMTK': 'microtrak',
     'OGNAVI': 'naviter',
+    'OGNRDR': 'rettungsdrohne',
     'OGNSDR': 'receiver',
     'OGNSKY': 'safesky',
     'OGPAW': 'pilot_aware',

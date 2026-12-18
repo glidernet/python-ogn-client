@@ -222,3 +222,13 @@ def test_no_receiver():
 
 def test_uphere_beacons():
     _parse_valid_beacon_data_file(filename='OGNUPH_Uphere.txt', beacon_type='uphere')
+
+
+def test_rettungsdrohne_beacon():
+    message = parse("RDRB3A7C1>OGNRDR,qOR:/180513h5014.34N/00735.68E'024/019/A=001430 !W78! id37B3A7C1")
+
+    assert message['beacon_type'] == 'rettungsdrohne'
+    assert message['dstcall'] == 'OGNRDR'
+    assert message['address'] == 'B3A7C1'
+    assert message['address_type'] == 3
+    assert message['aircraft_type'] == 13
