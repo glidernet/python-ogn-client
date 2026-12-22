@@ -10,6 +10,7 @@ server_timestamp = None
 
 dstcall_beacontype_mapping = {
     'OGCAPT': 'capturs',
+    'OGNECP': 'ecp_tracker',
     'OGNFNT': 'fanet',
     'OGFLR': 'flarm',
     'OGFLR6': 'flarm',

@@ -155,6 +155,25 @@ def test_sitaco_beacons():
     assert message['track'] == 72
 
 
+def test_ecp_tracker_beacons():
+    message = parse(
+        "ECPE14A2B>OGNECP,qOR:/121504h4204.87N/00148.99Eg185/018/A=004659 !W20! id1FE14A2B +354fpm +2.5rot gps4x6",
+        reference_timestamp=datetime(2026, 12, 22, 12, 15),
+        use_server_timestamp=False,
+    )
+
+    assert message['aprs_type'] == 'position'
+    assert message['beacon_type'] == 'ecp_tracker'
+    assert message['dstcall'] == 'OGNECP'
+    assert message['name'] == 'ECPE14A2B'
+    assert message['address'] == 'E14A2B'
+    assert message['address_type'] == 3
+    assert message['aircraft_type'] == 7
+    assert message['track'] == 185
+    assert message['climb_rate'] == pytest.approx(1.79832, abs=1e-3)
+    assert message['turn_rate'] == pytest.approx(7.5)
+
+
 def test_generic_beacons():
     message = parse("EPZR>WTFDSTCALL,TCPIP*,qAC,GLIDERN1:>093456h this is a comment")
 
