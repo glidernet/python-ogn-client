@@ -23,6 +23,7 @@ dstcall_beacontype_mapping = {
     'OGNSKY': 'safesky',
     'OGPAW': 'pilot_aware',
     'OGNSIT': 'sitaco',
+    'OGNSKN': 'skynav',
     'OGSKYL': 'skylines',
     'OGSPID': 'spider',
     'OGSPOT': 'spot',
