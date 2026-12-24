@@ -9,6 +9,7 @@ positions = {}
 server_timestamp = None
 
 dstcall_beacontype_mapping = {
+    'OGNANV': 'aeronav',
     'OGCAPT': 'capturs',
     'OGNFNT': 'fanet',
     'OGFLR': 'flarm',
