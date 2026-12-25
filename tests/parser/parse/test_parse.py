@@ -155,6 +155,49 @@ def test_sitaco_beacons():
     assert message['track'] == 72
 
 
+def test_ecp_tracker_beacons():
+    message = parse(
+        "ECPF14A2B>OGNECP,qOR:/121504h4204.87N/00148.99Eg185/018/A=004659 !W20! id1FF14A2B +354fpm +2.5rot gps4x6",
+        reference_timestamp=datetime(2026, 12, 22, 12, 15),
+        use_server_timestamp=False,
+    )
+
+    assert message['aprs_type'] == 'position'
+    assert message['beacon_type'] == 'ecp_tracker'
+    assert message['dstcall'] == 'OGNECP'
+    assert message['name'] == 'ECPF14A2B'
+    assert message['address'] == 'F14A2B'
+    assert message['address_type'] == 3
+    assert message['aircraft_type'] == 7
+    assert message['track'] == 185
+    assert message['climb_rate'] == pytest.approx(1.79832, abs=1e-3)
+    assert message['turn_rate'] == pytest.approx(7.5)
+
+    flarm_msg = parse(
+        "FLRDD5A01>OGNECP,qOR:/121830h4206.40N/00150.12Eg270/020/A=005120 !W12! id1EDD5A01 +197fpm -1.5rot gps4x5",
+        reference_timestamp=datetime(2026, 12, 22, 12, 18),
+        use_server_timestamp=False,
+    )
+
+    assert flarm_msg['beacon_type'] == 'ecp_tracker'
+    assert flarm_msg['name'] == 'FLRDD5A01'
+    assert flarm_msg['address'] == 'DD5A01'
+    assert flarm_msg['address_type'] == 2
+    assert flarm_msg['aircraft_type'] == 7
+
+    random_msg = parse(
+        "ECPF27B9C>OGNECP,qOR:/121610h4208.15N/00151.40Eg045/015/A=005912 !W35! id1CF27B9C +492fpm -3.0rot gps3x5",
+        reference_timestamp=datetime(2026, 12, 22, 12, 16),
+        use_server_timestamp=False,
+    )
+
+    assert random_msg['beacon_type'] == 'ecp_tracker'
+    assert random_msg['name'] == 'ECPF27B9C'
+    assert random_msg['address'] == 'F27B9C'
+    assert random_msg['address_type'] == 0
+    assert random_msg['aircraft_type'] == 7
+
+
 def test_generic_beacons():
     message = parse("EPZR>WTFDSTCALL,TCPIP*,qAC,GLIDERN1:>093456h this is a comment")
 

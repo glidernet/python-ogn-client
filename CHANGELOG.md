@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## unreleased
+- parser: Added support for OGNECP (Escola Catalana de Parapent Tracker) beacons
+
 ## 2.1.0: - 2026-12-03
 - package: Support Python 3.10 to 3.14
 - parser: Added the OGNUPH tocall (Uphere app, beacon type "uphere")
