@@ -185,6 +185,18 @@ def test_ecp_tracker_beacons():
     assert flarm_msg['address_type'] == 2
     assert flarm_msg['aircraft_type'] == 7
 
+    random_msg = parse(
+        "ECPF27B9C>OGNECP,qOR:/121610h4208.15N/00151.40Eg045/015/A=005912 !W35! id1CF27B9C +492fpm -3.0rot gps3x5",
+        reference_timestamp=datetime(2026, 12, 22, 12, 16),
+        use_server_timestamp=False,
+    )
+
+    assert random_msg['beacon_type'] == 'ecp_tracker'
+    assert random_msg['name'] == 'ECPF27B9C'
+    assert random_msg['address'] == 'F27B9C'
+    assert random_msg['address_type'] == 0
+    assert random_msg['aircraft_type'] == 7
+
 
 def test_generic_beacons():
     message = parse("EPZR>WTFDSTCALL,TCPIP*,qAC,GLIDERN1:>093456h this is a comment")
