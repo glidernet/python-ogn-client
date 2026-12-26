@@ -28,6 +28,7 @@ dstcall_beacontype_mapping = {
     'OGSPOT': 'spot',
     'OGNTRK': 'tracker',
     'OGNUPH': 'uphere',
+    'OGNWFR': 'wingfriends',
 }
 
 

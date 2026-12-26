@@ -222,3 +222,7 @@ def test_no_receiver():
 
 def test_uphere_beacons():
     _parse_valid_beacon_data_file(filename='OGNUPH_Uphere.txt', beacon_type='uphere')
+
+
+def test_wingfriends_beacons():
+    _parse_valid_beacon_data_file(filename='OGNWFR_Wingfriends.txt', beacon_type='wingfriends')
