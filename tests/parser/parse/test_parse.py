@@ -45,6 +45,48 @@ def test_capturs_beacons():
     _parse_valid_beacon_data_file(filename='OGCAPT_Capturs.txt', beacon_type='capturs')
 
 
+def test_cloudbase_beacons():
+    # own position of a glider, as the Cloudbase backend sends it
+    message = parse("FLRDD4E91>OGNCLB,qOR:/123010h5028.21N/00959.19E'290/049/A=004265 !W21! id06DD4E91 +315fpm +4.0rot",
+                    reference_timestamp=datetime(2015, 4, 10, 17, 0), use_server_timestamp=False)
+
+    assert message['aprs_type'] == 'position'
+    assert message['beacon_type'] == 'cloudbase'
+    assert message['dstcall'] == 'OGNCLB'
+    assert message['name'] == 'FLRDD4E91'
+    assert message['address'] == 'DD4E91'
+    assert message['address_type'] == 2
+    assert message['aircraft_type'] == 1
+    assert message['stealth'] is False
+    assert message['no-tracking'] is False
+    assert message['timestamp'] == datetime(2015, 4, 10, 12, 30, 10)
+    assert message['track'] == 290
+    assert message['altitude'] == pytest.approx(4265 * 0.3048)
+    assert message['climb_rate'] == pytest.approx(315 * 0.3048 / 60)
+    assert message['turn_rate'] == pytest.approx(12.0)
+    assert 'relay' not in message
+
+    # own position of a glider without a FLARM address, under a random address, as clients receive it
+    message = parse("CLB6B2E9D>OGNCLB,qAS,CLOUDBASE:/140220h4740.27N/01132.41E'284/060/A=007218 !W28! id046B2E9D -157fpm +0.0rot",
+                    reference_timestamp=datetime(2015, 4, 10, 17, 0), use_server_timestamp=False)
+
+    assert message['beacon_type'] == 'cloudbase'
+    assert message['receiver_name'] == 'CLOUDBASE'
+    assert message['address'] == '6B2E9D'
+    assert message['address_type'] == 0
+
+    # FLARM traffic relayed by a Cloudbase pilot, without a climb rate
+    message = parse("FLRDF1C35>OGNCLB,RELAY*,qAS,CLOUDBASE:/123016h5030.10N/01002.95E'118/058/A=005102 !W28! id06DF1C35",
+                    reference_timestamp=datetime(2015, 4, 10, 17, 0), use_server_timestamp=False)
+
+    assert message['beacon_type'] == 'cloudbase'
+    assert message['relay'] == 'RELAY'
+    assert message['receiver_name'] == 'CLOUDBASE'
+    assert message['address'] == 'DF1C35'
+    assert message['altitude'] == pytest.approx(5102 * 0.3048)
+    assert 'climb_rate' not in message
+
+
 def test_evario_beacons():
     _parse_valid_beacon_data_file(filename='OGEVARIO_evario.txt', beacon_type='unknown')
 
