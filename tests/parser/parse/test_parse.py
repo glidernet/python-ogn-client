@@ -155,6 +155,17 @@ def test_sitaco_beacons():
     assert message['track'] == 72
 
 
+def test_aeromigo_beacons():
+    raw_message = "AMGB1A2B3>OGNAMG,qAS,AEROMIGO:/093008h3631.81N/02908.40Eg271/018/A=004921 !W17! id1CB1A2B3 +236fpm"
+    message = parse(raw_message, reference_timestamp=datetime(2026, 12, 26, 9, 31, 0))
+    assert message['aprs_type'] == 'position'
+    assert message['beacon_type'] == 'aeromigo'
+    assert message['receiver_name'] == 'AEROMIGO'
+    assert message['aircraft_type'] == 7
+    assert message['address_type'] == 0
+    assert message['address'] == 'B1A2B3'
+
+
 def test_generic_beacons():
     message = parse("EPZR>WTFDSTCALL,TCPIP*,qAC,GLIDERN1:>093456h this is a comment")
 

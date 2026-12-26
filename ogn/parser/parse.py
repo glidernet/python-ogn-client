@@ -15,6 +15,7 @@ dstcall_beacontype_mapping = {
     'OGFLR6': 'flarm',
     'OGFLR7': 'flarm',
     'OGFLYM': 'flymaster',
+    'OGNAMG': 'aeromigo',
     'OGNINRE': 'inreach',
     'OGLT24': 'lt24',
     'OGNMTK': 'microtrak',
