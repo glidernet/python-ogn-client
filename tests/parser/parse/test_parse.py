@@ -56,15 +56,15 @@ def test_flarm_beacons():
 @pytest.mark.parametrize('path', ['qOR', 'qAR,FLIGHTDEN', 'qAS,FLIGHTDEN'])
 def test_flightden_beacons(path):
     # The feeder sends qOR. Clients see the path rewritten by the APRS server.
-    packet = f"FDNA1B2C3>OGNFDN,{path}:/123456h4807.40N/00739.47Eg224/014/A=001903 !W73! id1CA1B2C3"
+    packet = f"FDNF2ABCD>OGNFDN,{path}:/123456h4807.40N/00739.47Eg224/014/A=001903 !W73! id1CF2ABCD"
     message = parse(packet, reference_timestamp=datetime(2015, 4, 10, 17, 0), use_server_timestamp=False)
 
     assert message['aprs_type'] == 'position'
     assert message['beacon_type'] == 'flightden'
     assert message['dstcall'] == 'OGNFDN'
-    assert message['name'] == 'FDNA1B2C3'
+    assert message['name'] == 'FDNF2ABCD'
     assert message['timestamp'] == datetime(2015, 4, 10, 12, 34, 56)
-    assert message['address'] == 'A1B2C3'
+    assert message['address'] == 'F2ABCD'
     assert message['address_type'] == 0
     assert message['aircraft_type'] == 7
     assert message['symboltable'] + message['symbolcode'] == '/g'
