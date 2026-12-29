@@ -113,6 +113,12 @@ def test_ognbase_beacons():
     _parse_valid_beacon_data_file(filename='OGNSXR_OGNbase.txt', beacon_type='unknown')
 
 
+def test_tallytraffic_beacons():
+    message = parse(r'TLYF3A7C1>OGNTLY,qAS,TALLYTFC:/094230h4927.25N\00206.76E^238/080/A=002008 !W97! id20F3A7C1 +276fpm')
+    assert message['beacon_type'] == 'tallytraffic'
+    assert message['address'] == 'F3A7C1'
+
+
 def test_tracker_beacons():
     _parse_valid_beacon_data_file(filename='OGNTRK_OGNtracker.txt', beacon_type='tracker')
 
