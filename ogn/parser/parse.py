@@ -26,6 +26,7 @@ dstcall_beacontype_mapping = {
     'OGSKYL': 'skylines',
     'OGSPID': 'spider',
     'OGSPOT': 'spot',
+    'OGNTLY': 'tallytraffic',
     'OGNTRK': 'tracker',
     'OGNUPH': 'uphere',
 }
